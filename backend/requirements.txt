@@ -1,0 +1,17 @@
+fastapi
+uvicorn[standard]
+SQLAlchemy>=2.0.0
+asyncmy
+passlib[bcrypt]
+bcrypt==4.0.1
+python-jose[cryptography]
+python-dotenv
+httpx
+jinja2
+PyPDF2
+faiss-cpu
+sentence-transformers
+torch
+langchain-community
+langchain-huggingface
+langchain-text-splitters

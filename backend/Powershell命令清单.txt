@@ -1,0 +1,4 @@
+cd "E:\Jupyter Notebook file\560\Final Project\admitassist\backend"
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+.\.venv\Scripts\Activate.ps1
+uvicorn app:app --host 0.0.0.0 --port 8000(我在运行这行前是在WSL终端先启动的Llama server)

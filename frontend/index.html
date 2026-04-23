@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AdmitAssist</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <div class="auth" id="auth">
+      <div class="auth-card">
+        <div class="auth-eyebrow">AI-powered application workspace</div>
+        <h1>AdmitAssist</h1>
+        <p class="auth-desc">
+          Collaborate on application documents, deadlines, and next steps with AI support.
+        </p>
+
+        <div class="auth-field">
+          <label for="username">Username</label>
+          <input id="username" placeholder="Enter your username">
+        </div>
+
+        <div class="auth-field">
+          <label for="password">Password</label>
+          <input id="password" placeholder="Enter your password" type="password">
+        </div>
+
+        <div class="auth-actions">
+          <button id="signupBtn" class="secondary-btn auth-signup">Sign Up</button>
+          <button id="loginBtn">Log In</button>
+        </div>
+
+        <div class="hint">
+          Upload an application PDF and use <strong>@ai</strong> in chat for document-grounded help.
+        </div>
+
+        <div id="authMsg" class="msg"></div>
+      </div>
+    </div>
+
+    <div class="chat hidden" id="chat">
+      <div class="chat-layout">
+        <aside class="sidebar">
+          <div class="sidebar-card">
+            <h3>Application Documents</h3>
+            <p class="panel-text">
+              Upload a program requirement PDF, SOP, or resume for document-grounded Q&amp;A.
+            </p>
+
+            <div class="upload-stack">
+              <input type="file" id="pdfInput" accept=".pdf,application/pdf">
+              <button id="uploadBtn">Process Document</button>
+            </div>
+
+            <div id="uploadStatus" class="status-text"></div>
+            <div id="docList" class="doc-list"></div>
+          </div>
+
+          <div class="sidebar-card">
+            <h4>Quick Prompts</h4>
+            <div class="quick-prompt">What documents are required?</div>
+            <div class="quick-prompt">What is the deadline?</div>
+            <div class="quick-prompt">Is GRE required?</div>
+            <div class="quick-prompt">Summarize this SOP.</div>
+          </div>
+        </aside>
+
+        <section class="main-chat">
+          <div class="header">
+            <div>
+              <h2>AdmitAssist</h2>
+              <p class="subheading">Application coordination workspace</p>
+            </div>
+            <button id="logoutBtn">Log Out</button>
+          </div>
+
+          <div class="chat-title-row">
+            <div class="chat-section-title">Team Conversation</div>
+            <div class="chat-actions">
+              <button id="clearChatBtn" class="secondary-btn small-btn">Clear Chat</button>
+            </div>
+          </div>
+
+          <div id="messages" class="messages"></div>
+
+          <div class="composer">
+            <input id="chatInput" placeholder="Ask the group something, or mention @ai for document-based help...">
+            <button id="sendBtn">Send</button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
