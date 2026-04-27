@@ -17,9 +17,6 @@ PROJECT_ROOT = os.path.dirname(BASE_DIR)
 CACHE_DIR = os.path.join(BASE_DIR, "vector_cache")
 TOP_K = 6
 
-from dotenv import load_dotenv
-load_dotenv(os.path.join(PROJECT_ROOT, ".env"))
-
 LLM_API_BASE = os.getenv("LLM_API_BASE", "http://127.0.0.1:8001/v1")
 LLM_MODEL = os.getenv("LLM_MODEL", "local-llama")
 LLM_API_KEY = os.getenv("LLM_API_KEY", "").strip()
@@ -114,6 +111,7 @@ def build_llm() -> Dict[str, Any]:
     return {
         "api_base": LLM_API_BASE,
         "model": LLM_MODEL,
+        "api_key": LLM_API_KEY,
         "timeout": LLM_TIMEOUT,
     }
 
@@ -235,12 +233,13 @@ def call_llama_server(llm: Dict[str, Any], prompt: str) -> str:
         "stream": False,
     }
 
-    headers = {"Content-Type": "application/json"}
-    if LLM_API_KEY:
-        headers["Authorization"] = f"Bearer {LLM_API_KEY}"
+    headers = {}
+    api_key = llm.get("api_key") or ""
+    if api_key:
+        headers["Authorization"] = f"Bearer {api_key}"
 
     with httpx.Client(timeout=llm["timeout"]) as client:
-        resp = client.post(url, json=payload, headers=headers)
+        resp = client.post(url, headers=headers, json=payload)
         resp.raise_for_status()
         data = resp.json()
 
